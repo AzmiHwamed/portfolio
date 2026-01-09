@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Azmi Hwamed — 3D Phone Portfolio</title>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    emailjs.init("_4H6WioqHn6W8Mogh");
+  </script>
+
+  <style>
+    :root {
+      --phone-w: 320px;
+      --phone-h: 800px;
+      --bg-primary: #000;
+      --bg-secondary: #1b1b1b;
+      --text-primary: #fff;
+      --text-secondary: #ccc;
+      --accent: #60a5fa;
+      --gradient-start: #0F0F14;
+      --gradient-end: #0F0F14;
+      --app-bg: #f5f5f7;
+      --app-text: #111;
+      --shadow: rgba(0, 0, 0, 0.5);
+    }
+
+    .light {
+      --bg-primary: #fff;
+      --bg-secondary: #f5f5f7;
+      --text-primary: #111;
+      --text-secondary: #555;
+      --accent: #3b82f6;
+      --gradient-start: #f3f4f6;
+      --gradient-end: #e5e7eb;
+      --app-bg: #fff;
+      --app-text: #111;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, var(--bg-secondary), var(--bg-primary));
+      font-family: Inter, system-ui;
+      color: var(--text-primary);
+      overflow: hidden;
+      padding: 16px;
+      transition: background 0.3s ease;
+    }
+
+    /* ===== STAGE ===== */
+    .stage {
+      perspective: 1300px;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    /* ===== PHONE ===== */
+    .phone {
+      width: 100%;
+      height: min(80vh, 800px);
+      background: var(--bg-primary);
+      border-radius: 40px;
+      padding: 14px;
+      box-shadow: 0 20px 40px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      max-width: 390px;
+      margin: 0 auto;
+      transition: background 0.3s ease;
+    }
+
+    .phone::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 36px;
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0) 40%);
+      pointer-events: none;
+    }
+
+    /* ===== SCREEN ===== */
+    .screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      background: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      transition: background 0.3s ease;
+    }
+
+    /* ===== NOTCH ===== */
+    .notch {
+      width: 180px;
+      height: 32px;
+      background: var(--bg-secondary);
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+      margin: 6px auto;
+      transition: background 0.3s ease;
+    }
+
+    /* ===== LOCK ===== */
+    #lockScreen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)), url("https://images.unsplash.com/photo-1522199723947-512f2dcae5a3?auto=format&fit=crop&w=1400") center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 80px;
+      z-index: 30;
+      cursor: pointer;
+    }
+
+    #lockScreen h1 {
+      font-size: 48px;
+      margin: 0;
+      font-weight: 300;
+      color: var(--text-primary);
+    }
+
+    #lockScreen p {
+      font-size: 18px;
+      opacity: 0.8;
+      color: var(--text-secondary);
+    }
+
+    /* ===== HOME ===== */
+    #homeScreen {
+      display: none;
+      height: 100%;
+      position: relative;
+    }
+
+    /* ===== PAGES ===== */
+    .pages {
+      height: 100%;
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 100px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .pages::-webkit-scrollbar {
+      display: none;
+    }
+
+    .page {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      display: flex;
+      justify-content: center;
+      padding-top: 24px;
+    }
+
+    /* ===== GRID ===== */
+    .apps {
+      width: 86%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px 12%;
+    }
+
+    .app {
+      width: 64px;
+      height: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, var(--bg-secondary), var(--bg-primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 8px 16px var(--shadow);
+      transition: transform 0.15s, background 0.3s ease;
+    }
+
+    .app:hover .icon {
+      transform: translateY(-4px);
+    }
+
+    .label {
+      margin-top: 6px;
+      font-size: 11px;
+      opacity: 0.9;
+      text-align: center;
+      line-height: 1.2;
+      color: var(--text-primary);
+      transition: color 0.3s ease;
+    }
+
+    /* ===== DOCK ===== */
+    .dock {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 86%;
+      height: 68px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      padding: 0 8px;
+      transition: background 0.3s ease;
+    }
+
+    .dock .icon {
+      width: 52px;
+      height: 52px;
+      font-size: 24px;
+    }
+
+    /* ===== APP PAGE ===== */
+    .app-page {
+      position: absolute;
+      inset: 0;
+      background: var(--app-bg);
+      color: var(--app-text);
+      padding: 20px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, var(--gradient-start), var(--gradient-end));
+
+      transform: scale(0.9);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease, background 0.3s ease, color 0.3s ease;
+      z-index: 25;
+      overflow-y: auto;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .app-page::-webkit-scrollbar {
+      display: none;
+    }
+
+    .app-page.active {
+      transform: scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back {
+      position: sticky;
+      top: 0%;
+      left: 0%;
+      height: 35px;
+      width: 120%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 0px !important;
+      font-size: 14px;
+      transition: background 0.3s ease, color 0.3s ease;
+      z-index: 10;
+    }
+
+
+    h1 {
+      margin-top: 0;
+      font-size: 24px;
+      color: var(--app-text);
+    }
+
+    /* ===== ABOUT APP ===== */
+    .about-app {
+      background: linear-gradient(180deg, var(--gradient-start), var(--gradient-end));
+      color: var(--text-primary);
+    }
+
+    .about-header {
+      text-align: center;
+      padding: 24px 16px 20px;
+    }
+
+    .avatar-container {
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      padding: 4px;
+      margin: 0 auto 16px;
+      box-shadow: 0 8px 20px var(--shadow);
+    }
+
+    .about-header img {
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      object-fit: cover;
+      background: var(--bg-primary);
+    }
+
+    .about-header h2 {
+      margin: 12px 0 4px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text-primary);
+    }
+
+    .username {
+      opacity: 0.75;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .role {
+      margin-top: 6px;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 15px;
+    }
+
+    .tagline {
+      font-size: 13px;
+      opacity: 0.85;
+      margin-top: 4px;
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+
+    /* Info Rows */
+    .about-info {
+      margin: 24px 16px;
+      padding: 0;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 14px 18px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .info-row:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .info-row .icon {
+      font-size: 18px;
+      min-width: 24px;
+      text-align: center;
+      color: var(--text-primary);
+    }
+
+    .info-row .text {
+      font-size: 15px;
+      opacity: 0.92;
+      color: var(--text-primary);
+    }
+
+    /* Action Buttons */
+    .about-actions {
+      display: flex;
+      gap: 14px;
+      padding: 0 16px 16px;
+    }
+
+    .action {
+      flex: 1;
+      padding: 14px 0;
+      border-radius: 18px;
+      text-align: center;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform 0.2s, opacity 0.2s;
+      box-shadow: 0 4px 10px var(--shadow);
+    }
+
+    .action:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .action.email {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+    }
+
+    .action.facebook {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    }
+
+    /* GitHub Card */
+    .github-card {
+      margin: 16px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .github-card:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px var(--shadow);
+    }
+
+    .github-content {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .github-icon {
+      font-size: 24px;
+      color: var(--text-primary);
+    }
+
+    .github-card strong {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .github-card p {
+      font-size: 13px;
+      opacity: 0.8;
+      margin: 4px 0 0;
+      color: var(--text-secondary);
+    }
+
+    .chevron {
+      font-size: 20px;
+      opacity: 0.7;
+      transition: transform 0.3s ease;
+      color: var(--text-secondary);
+    }
+
+    .github-card:hover .chevron {
+      transform: translateX(4px);
+    }
+
+    /* Back Button */
+    .app-page .back {
+      margin: 20px auto 0;
+      width: fit-content;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0%;
+      left: 0%;
+      padding: 10px 20px;
+      font-size: 15px;
+      border-radius: 14px;
+      transition: background 0.2s;
+      color: var(--text-primary);
+    }
+
+    .about-app .back:hover {
+      background: rgba(30, 41, 59, 0.8);
+    }
+
+    /* ===== OTHER APP CONTENT ===== */
+    ul,
+    ol {
+      padding-left: 20px;
+      color: var(--app-text);
+    }
+
+    li {
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    p {
+      line-height: 1.5;
+      margin: 8px 0;
+      color: var(--app-text);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Enhanced Project Cards */
+    .project-card {
+      background: var(--bg-secondary);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px var(--shadow);
+      transition: transform 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .project-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    .project-card p {
+      font-size: 14px;
+      opacity: 0.9;
+      color: var(--text-primary);
+    }
+
+    /* Theme Toggle in Settings */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--text-secondary);
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 50px;
+      height: 24px;
+      background: var(--bg-secondary);
+      border-radius: 24px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .toggle-switch::before {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: var(--text-primary);
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+
+    .light .toggle-switch::before {
+      transform: translateX(26px);
+    }
+
+    /* Mobile-specific adjustments */
+    @media (max-width: 480px) {
+      .stage {
+        max-width: 100%;
+      }
+
+      .phone {
+        border-radius: 36px;
+        padding: 12px;
+        height: min(85vh, 750px);
+        box-shadow: 0 16px 32px var(--shadow);
+      }
+
+      .notch {
+        width: 140px;
+        height: 28px;
+        border-radius: 14px;
+      }
+
+      #lockScreen {
+        padding-bottom: 60px;
+      }
+
+      #lockScreen h1 {
+        font-size: 40px;
+      }
+
+      .apps {
+        gap: 18px 10%;
+      }
+
+      .app {
+        width: 58px;
+        height: 85px;
+      }
+
+      .icon {
+        width: 54px;
+        height: 54px;
+        font-size: 24px;
+      }
+
+      .label {
+        font-size: 10px;
+      }
+
+      .dock {
+        height: 60px;
+        bottom: 12px;
+      }
+
+      .dock .icon {
+        width: 46px;
+        height: 46px;
+        font-size: 22px;
+      }
+
+      .app-page {
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+    }
+
+    @media (max-height: 700px) {
+      #lockScreen {
+        padding-bottom: 50px;
+      }
+
+      .pages {
+        padding-bottom: 90px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stage">
+    <div class="phone" id="phone">
+      <div class="screen">
+        <div class="notch"></div>
+        <!-- LOCK -->
+        <div id="lockScreen">
+          <h1>20:45</h1>
+          <p>Tap to unlock</p>
+        </div>
+        <!-- HOME -->
+        <div id="homeScreen">
+          <div class="pages">
+            <div class="page">
+              <div class="apps">
+                <div class="app" onclick="openApp('about')">
+                  <div class="icon">👤</div>
+                  <div class="label">About</div>
+                </div>
+                <div class="app" onclick="openApp('projects')">
+                  <div class="icon">💻</div>
+                  <div class="label">Projects</div>
+                </div>
+                <div class="app" onclick="openApp('contact')">
+                  <div class="icon">📨</div>
+                  <div class="label">Contact</div>
+                </div>
+              </div>
+            </div>
+            <div class="page">
+              <div class="apps">
+                <div class="app" onclick="openApp('skills')">
+                  <div class="icon">🛠️</div>
+                  <div class="label">Skills</div>
+                </div>
+                <div class="app" onclick="openApp('experience')">
+                  <div class="icon">📊</div>
+                  <div class="label">Experience</div>
+                </div>
+                <div class="app" onclick="openApp('files')">
+                  <div class="icon">📁</div>
+                  <div class="label">Files</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="dock">
+            <div class="icon">📞</div>
+            <div class="icon">💬</div>
+            <div class="icon">🌐</div>
+            <div class="icon">🎵</div>
+          </div>
+        </div>
+        <!-- APP CONTENT -->
+        <div class="app-page about-app" id="about">
+          <div class="back" onclick="closeApp()">←</div>
+          <div class="about-header">
+            <div class="avatar-container">
+              <img
+                src="https://media.licdn.com/dms/image/v2/D4D03AQHbMueN-qcDqg/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1681788363946?e=1769644800&v=beta&t=vL-Q5ZSAA7aheBcwSiZUc1XRZj0ZH5_sHw1BCp9Dqac"
+                alt="Azmi Hwamed">
+            </div>
+            <h2>Azmi Hwamed</h2>
+            <p class="username">@azmihwamed</p>
+            <p class="role">Software Engineer</p>
+            <p class="tagline">Junior software engineer with a strong interest in Web and Mobile development, driven by
+              a passion for learning, problem-solving, and building clean, user-focused applications. Committed to
+              writing maintainable code and continuously improving technical and design skills.</p>
+          </div>
+          <!-- <div class="about-info">
+            <div class="info-row">
+              <div class="icon">🎂</div>
+              <div class="text">Born: 24.09.2001</div>
+            </div>
+            <div class="info-row">
+              <div class="icon">📍</div>
+              <div class="text">Based in Tunisia</div>
+            </div>
+            <div class="info-row">
+              <div class="icon">📅</div>
+              <div class="text">Joined Portfolio: Feb 2024</div>
+            </div>
+            <div class="info-row">
+              <div class="icon">💼</div>
+              <div class="text">Freelance Developer & Designer</div>
+            </div>
+          </div> -->
+          <!-- <div class="about-actions">
+            <a href="mailto:azmihwamed@example.com" class="action email">✉ Email</a>
+            <a href="https://facebook.com/azmihwamed" class="action facebook">📘 Facebook</a>
+          </div> -->
+          <!-- <a href="https://github.com/azmihwamed" class="github-card" target="_blank">
+            <div class="github-content">
+              <div class="github-icon">🐙</div>
+              <div>
+                <strong>GitHub Profile</strong>
+                <p>Explore my repositories and contributions</p>
+              </div>
+            </div> -->
+          <!-- <span class="chevron">→</span> -->
+          <!-- </a> -->
+
+        </div>
+        <div class="app-page" id="projects">
+          <div class="back" onclick="closeApp()">←</div>
+          <h1>Projects</h1>
+          <div class="project-card">
+            <img src="sahamarket.png" alt="Sahamarket"
+              style="width:30%;height: 120px; border-radius:12px; margin-bottom:12px;">
+            <h3>SahhaMarket</h3>
+            <p style="text-align: center;">A mobile application for browsing , purchasing products and recipe packages
+              from local farmers. Built
+              with Java and Android Studio.</p>
+          </div>
+          <div class="project-card">
+            <img src="barsha.png" alt="Barsha" style="width:30%;height: 120px; border-radius:12px; margin-bottom:12px;">
+            <h3>Barsha Food</h3>
+            <p>A mobile application for reserving tables at restaurants, browsing, ordering dishes from local
+              restaurants. Built with Java and Android Studio, featuring user authentication, restaurant catalog, table
+              reservation, and secure payment integration.</p>
+          </div>
+          <div class="project-card">
+            <img src="dyari.png" alt="Dyari" style="width:90%;height: 120px; border-radius:12px; margin-bottom:12px;">
+            <h3>Dyari tunisie</h3>
+            <p>A web application built with React js for ordering and browsing a variety of traditional Tunisian sweets.
+            </p>
+          </div>
+        </div>
+        <div class="app-page" id="contact">
+          <div class="back" onclick="closeApp()">←</div>
+          <h1>Contact</h1>
+          <H3 style="width: 100%; text-align: center;color: white;">Find me on</H3>
+          <div style="display: flex; gap: 12px;justify-content: space-around;">
+            <a href="mailto:akihimaazmi@gmail.com"><img src="gmail.png" style="width: 50px;height: 50px;"
+                alt="gmail"></a>
+            <a href="linkedIn"><img src="linkedIn.png" style="  filter: sepia(100%) saturate(300%) brightness(70%) hue-rotate(180deg);
+width: 50px;height: 50px;" alt="gmail"></a>
+            <a href="mailto:akihimaazmi@gmail.com"><img
+                src="data:image/jpeg;base64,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"
+                style="width: 50px;height: 50px; border-radius: 100px;" alt="gmail"></a>
+          </div>
+          <H3 style="width: 100%; text-align: center;color: white;">or message me directly</H3>
+          <textarea style="width: 100%; padding:8px; margin:8px 0;border-radius: 15px;" id="message"
+            placeholder="Your Message"></textarea><br>
+          <button
+            style="padding: 10px 15px; border: none; border-radius: 15px; background-color: var(--accent); color: white; cursor: pointer; width: 100%;"
+            onclick="sendEmail()">Hello</button>
+
+        </div>
+        <div class="app-page" id="skills">
+          <div class="back" onclick="closeApp()">←</div>
+          <h1>Skills</h1>
+          <ul>
+            <li><strong>Programming Languages:</strong> Java, JavaScript, C#, Python</li>
+            <li><strong>Frameworks:</strong> Spring Boot, Angular, Unity</li>
+            <li><strong>Tools:</strong> Android Studio, Git, Figma, Adobe XD</li>
+            <li><strong>Other:</strong> UI/UX Design, Database Management (SQL/NoSQL), Agile Methodologies</li>
+          </ul>
+        </div>
+        <div class="app-page" id="experience">
+          <div class="back" onclick="closeApp()">←</div>
+          <h1>Experience</h1>
+          <div class="project-card">
+            <h3>Freelance Developer (2023 - Present)</h3>
+            <p>Developed custom web and mobile apps for clients, focusing on full-stack solutions and user-centric
+              design.</p>
+          </div>
+          <div class="project-card">
+            <h3>Intern at Tech Startup (2022)</h3>
+            <p>Contributed to game development projects using Unity, including bug fixing and feature implementation.
+            </p>
+          </div>
+          <div class="project-card">
+            <h3>Personal Projects (2020 - Present)</h3>
+            <p>Built various apps and games to hone skills in software engineering and design.</p>
+          </div>
+        </div>
+        <div class="app-page" id="blog">
+          <div class="back" onclick="closeApp()">←</div>
+          <h1>Blog</h1>
+          <div class="project-card">
+            <h3>Building a QR Attendance System</h3>
+            <p>Insights into developing secure and efficient mobile apps for education.</p>
+            <a href="#">Read More</a>
+          </div>
+          <div class="project-card">
+            <h3>Full-Stack Development with Spring and Angular</h3>
+            <p>Tips on integrating backend and frontend for robust web applications.</p>
+            <a href="#">Read More</a>
+          </div>
+          <div class="project-card">
+            <h3>Game Design Principles in Unity</h3>
+            <p>Exploring mechanics for creating addictive 2D games.</p>
+            <a href="#">Read More</a>
+          </div>
+        </div>
+        <div class="app-page" id="files">
+          <div class="back" onclick="closeApp()">←</div>
+          <h1>Files</h1>
+          <p><a href="#">CV.pdf - Download my resume</a></p>
+          <p><a href="#">Portfolio.pdf - Comprehensive project showcase</a></p>
+          <p><a href="#">Certifications.pdf - My professional certifications</a></p>
+          <p><a href="#">References.pdf - Client testimonials</a></p>
+        </div>
+        <div class="app-page" id="design">
+          <div class="back" onclick="closeApp()">←</div>
+          <h1>Design Portfolio</h1>
+          <p>Specializing in UI/UX mockups, animations, and prototypes for web and mobile.</p>
+          <p>Check out my <a href="#">Behance portfolio</a> for detailed case studies and visual designs.</p>
+          <p>Recent works include app interfaces, website layouts, and branding elements.</p>
+        </div>
+        <div class="app-page" id="settings">
+          <div class="back" onclick="closeApp()">←</div>
+          <h1>Settings</h1>
+          <div class="theme-toggle">
+            <span>Theme: Dark/Light</span>
+            <div class="toggle-switch" onclick="toggleTheme()"></div>
+          </div>
+          <p>Version: 2.0</p>
+          <p>Last updated: January 2026</p>
+          <p>Notifications: On</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const lockScreen = document.getElementById('lockScreen');
+    const homeScreen = document.getElementById('homeScreen');
+    const pagesContainer = document.querySelector('.pages');
+    const phone = document.getElementById("phone");
+    const body = document.body;
+
+    lockScreen.onclick = () => {
+      lockScreen.style.display = "none";
+      homeScreen.style.display = "block";
+    };
+
+    // ===== MOBILE DETECTION =====
+    const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+      ('ontouchstart' in window && window.innerWidth <= 768);
+
+    // ===== 3D TILT (Desktop Only) =====
+    if (!isMobile) {
+      window.addEventListener("mousemove", e => {
+        const r = phone.getBoundingClientRect();
+        const x = (e.clientX - (r.left + r.width / 2)) / r.width;
+        const y = (e.clientY - (r.top + r.height / 2)) / r.height;
+        phone.style.transform = `rotateY(${x * 3}deg) rotateX(${-y * 3}deg)`;
+      });
+
+      window.addEventListener("mouseleave", () => {
+        phone.style.transform = "rotateX(0) rotateY(0)";
+      });
+    }
+
+    // ===== SWIPE BETWEEN PAGES (Mobile-Friendly) =====
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const minSwipeDistance = 50;
+
+    pagesContainer.addEventListener('touchstart', e => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    });
+
+    pagesContainer.addEventListener('touchmove', e => {
+      if (!touchStartX) return;
+      const dx = touchStartX - e.touches[0].clientX;
+      const dy = Math.abs(touchStartY - e.touches[0].clientY);
+      if (Math.abs(dx) > 10 && dy < Math.abs(dx) * 0.7) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    pagesContainer.addEventListener('touchend', e => {
+      if (!touchStartX) return;
+      const dx = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(dx) > minSwipeDistance) {
+        const scrollLeft = pagesContainer.scrollLeft;
+        const pageWidth = pagesContainer.offsetWidth;
+        const newScroll = dx > 0
+          ? Math.min(scrollLeft + pageWidth, pageWidth * (pagesContainer.children.length - 1))
+          : Math.max(scrollLeft - pageWidth, 0);
+        pagesContainer.scrollTo({ left: newScroll, behavior: 'smooth' });
+      }
+      touchStartX = 0;
+      touchStartY = 0;
+    });
+
+    // ===== APP NAVIGATION =====
+    function openApp(id) {
+      document.querySelectorAll(".app-page").forEach(p => p.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function closeApp() {
+      document.querySelectorAll(".app-page").forEach(p => p.classList.remove("active"));
+    }
+
+    // ===== THEME HANDLING =====
+    function toggleTheme() {
+      body.classList.toggle('light');
+      // Persist theme (optional)
+      if (body.classList.contains('light')) {
+        localStorage.setItem('theme', 'light');
+      } else {
+        localStorage.setItem('theme', 'dark');
+      }
+    }
+    function sendEmail() {
+      message = document.getElementById("message").value;
+      if (message.trim() === "") {
+        alert("Please enter a message before sending.");
+        return;
+      }
+      emailjs
+        .send(
+          "service_v68510m",
+          "template_dmhgb1q",
+          {
+            message: message,
+          }
+        )
+        .then(
+          function () {
+            console.log("Email sent successfully ✅");
+            document.getElementById("message").value = "";
+          },
+          function (error) {
+            console.error("EmailJS error:", error);
+          }
+        );
+    }
+
+
+    // Load saved theme
+    if (localStorage.getItem('theme') === 'light') {
+      body.classList.add('light');
+    }
+  </script>
+</body>
+
+</html>
